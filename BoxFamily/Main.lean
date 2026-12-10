@@ -1,25 +1,36 @@
 import BoxFamily.Core
-import FormalConjectures.Arxiv.«2602.02349».IntegralBoxUniqueness
+import BoxFamily.Spec
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # An infinite family of volumes with exactly two integral boxes of minimal surface:
 the bridge from the combinatorial core (`BoxFamily/Core.lean`) to the definitions of
-`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean` (google-deepmind/formal-conjectures).
+`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean` (google-deepmind/formal-conjectures,
+commit 599cfdfc8758de33186b134b3da34563305b7e9c), which `BoxFamily/Spec.lean` copies verbatim into
+the namespace `BoxFamily.Spec`.  The project `fidelity/` checks in the kernel that the copies are
+definitionally equal to the definitions of the Formal Conjectures package and restates the
+results below with the package's own names.
 
 Main results:
 
 * `BoxFamily.main_theorem`: the statement of Theorem 2.1 of the paper, with the nine prime values
   as explicit natural numbers: if `1 ≤ s`, `-4.94 s ≤ u ≤ 0.96 s` and the nine values `L_ij(s,u)`
   are primes `p_ij`, then `n = ∏ p_ij` is squarefree and has exactly two minimisers in the sense
-  of `Arxiv.«2602.02349».IsMinimizer` (dimension 3): the sorted row-product triple and the sorted
+  of `IsMinimizer` (dimension 3): the sorted row-product triple and the sorted
   column-product triple.
 * `BoxFamily.exactly_two`: the same without naming the two minimisers.
 * `BoxFamily.not_unique`: in particular `¬ ∃! d : SideTuple n 3, IsMinimizer d`.
-* `BoxFamily.minimum_surface_box_unique_false`: the negation of the statement
-  `Arxiv.«2602.02349».minimum_surface_box_unique`, via the member `(s,u) = (282,-275)`.
+* `BoxFamily.minimum_surface_box_unique_false`: the negation of the statement of
+  `Arxiv.«2602.02349».minimum_surface_box_unique`, written out with the copied definitions of
+  `BoxFamily/Spec.lean`, via the member `(s,u) = (282,-275)`; `BoxFamily.repo_statement_false` is
+  the same for the proposition `Spec.MinimumSurfaceBoxUnique`, whose body is that statement
+  verbatim.
 -/
 
-open Arxiv.«2602.02349»
+open BoxFamily.Spec
 
 namespace BoxFamily
 
@@ -460,7 +471,8 @@ nine values
 
 are prime numbers `p11, …, p33`.  Then their product `n` is squarefree, and `n` has exactly two
 integral boxes of minimal surface in the sense of
-`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`: two distinct minimisers `dR`,
+`FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean` (definitions copied in
+`BoxFamily/Spec.lean`): two distinct minimisers `dR`,
 `dC` such that every minimiser is one of them, where `dR` is (a rearrangement of) the triple of
 row products and `dC` is (a rearrangement of) the triple of column products.  Since admissible
 tuples are sorted, `dR` and `dC` are the sorted row and column triples. -/
@@ -543,23 +555,28 @@ theorem vol_282 : vol 282 (-275) = 436562491500608696898589560250102453026438043
   norm_num
 
 /-- The volume `436562491500608696898589560250102453026438043` (a product of nine distinct
-primes) has exactly two integral boxes of minimal surface. -/
+primes) does not have a unique integral box of minimal surface in dimension 3.  (It has exactly
+two: `BoxFamily.Paper.example_282_exactly_two` in `BoxFamily.lean`.) -/
 theorem not_unique_282 :
     ¬ ∃! d : SideTuple 436562491500608696898589560250102453026438043 3, IsMinimizer d := by
   rw [← vol_282]
   exact not_unique (by norm_num) (by norm_num) (by norm_num) primes_282
 
-/-- The negation of `Arxiv.«2602.02349».minimum_surface_box_unique`
-(google-deepmind/formal-conjectures, `FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`). -/
+/-- The negation of the statement of `Arxiv.«2602.02349».minimum_surface_box_unique`
+(google-deepmind/formal-conjectures, `FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean`),
+written out with the copied definitions of `BoxFamily/Spec.lean`. -/
 theorem minimum_surface_box_unique_false :
     ¬ (∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 2 ≤ k → ∃! d : SideTuple n k, IsMinimizer d) := by
   intro h
   exact not_unique_282 (h _ (by norm_num) 3 (by norm_num))
 
-/-- The same statement, with the proposition taken verbatim from the repository: the type of
-`Arxiv.«2602.02349».minimum_surface_box_unique` (stated there with `sorry`) is false.
-Only the *type* of the repository theorem is used, not its (missing) proof. -/
-theorem repo_statement_false : ¬ type_of% @Arxiv.«2602.02349».minimum_surface_box_unique :=
+/-- The same statement for the proposition `Spec.MinimumSurfaceBoxUnique`, whose body is the
+statement of `Arxiv.«2602.02349».minimum_surface_box_unique` (whose proof there is a placeholder)
+verbatim.
+In `fidelity/` the theorem `Fidelity.repo_statement_false` derives from this the negation of
+`type_of% @Arxiv.«2602.02349».minimum_surface_box_unique`, the type of the repository theorem
+itself; only its type is used, not its (missing) proof. -/
+theorem repo_statement_false : ¬ Spec.MinimumSurfaceBoxUnique :=
   minimum_surface_box_unique_false
 
 end BoxFamily

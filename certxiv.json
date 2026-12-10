@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {"run": "checks/verify_1_spec_copy.py", "timeout_seconds": 60},
+    {"run": "checks/verify_2_supplement.py", "timeout_seconds": 120},
+    {"run": "checks/verify_3_search_counts.py", "timeout_seconds": 300},
+    {"run": "checks/verify_4_sources_and_logs.py", "timeout_seconds": 60},
+    {"run": "checks/verify_5_roberts_example.py", "timeout_seconds": 60}
+  ]
+}

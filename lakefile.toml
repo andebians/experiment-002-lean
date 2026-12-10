@@ -1,18 +1,23 @@
 name = "boxfamily"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["BoxFamily"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# The statement being refuted and the definitions `SideTuple`, `IsAdmissible`,
-# `halfSurfaceArea`, `IsMinimizer` are taken, unmodified, from this pinned commit of
-# google-deepmind/formal-conjectures (which in turn pins Mathlib and the Lean toolchain).
+# Mathlib at the revision that google-deepmind/formal-conjectures pins at commit
+# 599cfdfc8758de33186b134b3da34563305b7e9c (tag v4.33.1 = 0df444a360eaa60ab8c11dca51a86af692955474).
+# The definitions of the Formal Conjectures statement file are copied verbatim into
+# BoxFamily/Spec.lean (see upstream/ and checks/verify_1_spec_copy.py); the project that builds
+# the same proofs against the Formal Conjectures package itself is in fidelity/.
 [[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "599cfdfc8758de33186b134b3da34563305b7e9c"
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
 
+# The root module BoxFamily and all its submodules, including BoxFamily.Audit, which imports the
+# root module and prints the axioms of the main statements.
 [[lean_lib]]
 name = "BoxFamily"
+globs = ["BoxFamily", "BoxFamily.+"]

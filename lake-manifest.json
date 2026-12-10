@@ -3,18 +3,6 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
-   "url": "https://github.com/google-deepmind/formal-conjectures",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "599cfdfc8758de33186b134b3da34563305b7e9c",
-   "name": "formal_conjectures",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "599cfdfc8758de33186b134b3da34563305b7e9c",
-   "inherited": false,
-   "configFile": "lakefile.toml"
-  },
-  {
    "url": "https://github.com/leanprover-community/mathlib4",
    "type": "git",
    "subDir": null,
@@ -23,7 +11,7 @@
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
    "inputRev": "v4.33.1",
-   "inherited": true,
+   "inherited": false,
    "configFile": "lakefile.lean"
   },
   {

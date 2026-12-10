@@ -1,0 +1,23 @@
+name = "fidelity"
+version = "2.0.0"
+defaultTargets = ["Fidelity"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# This project is NOT part of the certXiv replay (see the README): importing the Formal
+# Conjectures statement file builds 281 further modules of that repository from source, which
+# most likely does not fit the replay's 10-minute limit for the build. It uses the toolchain of
+# ../lean-toolchain.
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "599cfdfc8758de33186b134b3da34563305b7e9c"
+
+[[require]]
+name = "boxfamily"
+path = ".."
+
+[[lean_lib]]
+name = "Fidelity"

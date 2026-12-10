@@ -1,14 +1,23 @@
-import BoxFamily.Main
+import BoxFamily
 
 /-!
 # Axiom audit
 
-Building this file prints, for every main statement, the axioms its proof depends on.
-The expected output is `[propext, Classical.choice, Quot.sound]` for each of them
-(the three standard axioms of Lean 4 / Mathlib); in particular no `sorryAx` and no
-`Lean.ofReduceBool` (which would indicate `native_decide`).
+Building this file prints, for each main statement, the axioms its proof depends on.  The output
+of a recorded run is `logs/03_axioms.txt`; for every statement listed below it is
+`[propext, Classical.choice, Quot.sound]`, the three standard axioms of Lean 4 and Mathlib, and
+`checks/verify_4_sources_and_logs.py` checks this.  No other axiom occurs; in particular
+`Lean.ofReduceBool`, which `native_decide` would add, does not.
 -/
 
+-- The results of the paper as restated in `BoxFamily.lean`
+#print axioms BoxFamily.Paper.theorem_2_1
+#print axioms BoxFamily.Paper.exactly_two_minimizers
+#print axioms BoxFamily.Paper.example_282_squarefree
+#print axioms BoxFamily.Paper.example_282_exactly_two
+#print axioms BoxFamily.Paper.minimum_surface_box_unique_false
+
+-- The proofs in `BoxFamily/Core.lean` and `BoxFamily/Main.lean`
 #print axioms BoxFamily.chk_all
 #print axioms BoxFamily.minimality
 #print axioms BoxFamily.special_tie
@@ -21,7 +30,8 @@ The expected output is `[propext, Classical.choice, Quot.sound]` for each of the
 #print axioms BoxFamily.minimum_surface_box_unique_false
 #print axioms BoxFamily.repo_statement_false
 
--- The statements, as elaborated:
-#check @BoxFamily.main_theorem
-#check @BoxFamily.exactly_two
-#check @BoxFamily.repo_statement_false
+-- The statements, as elaborated
+#check @BoxFamily.Paper.theorem_2_1
+#check @BoxFamily.Paper.example_282_exactly_two
+#check @BoxFamily.Paper.minimum_surface_box_unique_false
+#check @BoxFamily.Spec.MinimumSurfaceBoxUnique
