@@ -1,6 +1,6 @@
 $ (cd ./fidelity && lake build)
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
-ℹ [8994/8995] Built Fidelity (23s)
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
+ℹ [8994/8995] Built Fidelity (27s)
 info: Fidelity.lean:94:0: 'Fidelity.sideTuple_eq' does not depend on any axioms
 info: Fidelity.lean:95:0: 'Fidelity.halfSurfaceArea_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Fidelity.lean:96:0: 'Fidelity.isAdmissible_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,4 +69,4 @@ info: Fidelity.lean:124:0: Fidelity.example_282_exactly_two : ∃ dR dC,
 info: Fidelity.lean:126:0: Fidelity.repo_statement_false : ¬∀ (n : ℕ), 1 ≤ n → ∀ (k : ℕ), 2 ≤ k → ∃! d, Arxiv.«2602.02349».IsMinimizer d
 Build completed successfully (8995 jobs).
 exit status: 0
-wall time: 27 s
+wall time: 33 s

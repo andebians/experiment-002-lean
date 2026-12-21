@@ -11,7 +11,8 @@
 #                             it imports (Lean core and the Mathlib modules used), from scratch
 #   06_fidelity_build.txt     lake build of fidelity/ (against the Formal Conjectures package)
 #   07_fidelity_leanchecker.txt  leanchecker on the module Fidelity and the Formal Conjectures file
-#   08_python_checks.txt      checks/verify_1 to verify_3, verify_3 up to s <= 200000, verify_5
+#   08_python_checks.txt      checks/verify_1 to verify_3, verify_3 up to s <= 200000, verify_5,
+#                             verify_6
 # Every transcript starts with its command; the next line records the digest of the input files
 # (the SHA-256 of the list of their checksums in 01_environment.txt).
 # Usage: tools/replay.sh, in a clone where `lake exe cache get` has been run in the top directory
@@ -110,7 +111,7 @@ step 07_fidelity_leanchecker.txt "$REPO/fidelity" lake env leanchecker Fidelity 
 {
   for c in "checks/verify_1_spec_copy.py" "checks/verify_2_supplement.py" \
            "checks/verify_3_search_counts.py" "checks/verify_3_search_counts.py 200000" \
-           "checks/verify_5_roberts_example.py"; do
+           "checks/verify_5_roberts_example.py" "checks/verify_6_recurrence.py"; do
     echo "\$ python3 -I $c"
     echo "inputs: $DIGEST"
     t0=$(date +%s)
@@ -125,7 +126,7 @@ step 07_fidelity_leanchecker.txt "$REPO/fidelity" lake env leanchecker Fidelity 
   done
 } 2>&1 | sanitize > "$LOGS/08_python_checks.txt"
 if grep -q '^FAILED: ' "$LOGS/08_python_checks.txt"; then FAILED=1; fi
-echo "08_python_checks.txt         $(grep -c '^exit status: 0$' "$LOGS/08_python_checks.txt") of 5 checks with exit status 0"
+echo "08_python_checks.txt         $(grep -c '^exit status: 0$' "$LOGS/08_python_checks.txt") of 6 runs with exit status 0"
 
 # the inputs must not have changed during the run
 END_DIGEST="$(inputs digest)"

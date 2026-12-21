@@ -4,7 +4,7 @@ Written by `tools/replay.sh` (one run, on the machine named in `01_environment.t
 paths of that machine are replaced by `<repo>` and `~`. Each file starts with the command and,
 on the next line, the digest of the input files (`inputs: ...`, the SHA-256 of the list of
 checksums in `01_environment.txt`), and ends with its exit status and wall time;
-`08_python_checks.txt` records command and digest for each of its five runs.
+`08_python_checks.txt` records command and digest for each of its six runs.
 
 | file | content |
 |---|---|
@@ -15,7 +15,7 @@ checksums in `01_environment.txt`), and ends with its exit status and wall time;
 | `05_leanchecker_fresh.txt` | `leanchecker --fresh BoxFamily`: the kernel replays the package and every module it imports (Lean core, Batteries and the Mathlib modules used) from scratch |
 | `06_fidelity_build.txt` | `lake build` in `fidelity/`: the definitional equalities with the Formal Conjectures package and the restated results, with their axioms and, printed by `#check` with full names, as elaborated |
 | `07_fidelity_leanchecker.txt` | `leanchecker` on the module `Fidelity` and on the Formal Conjectures statement file |
-| `08_python_checks.txt` | `checks/verify_1_spec_copy.py`, `checks/verify_2_supplement.py`, `checks/verify_3_search_counts.py`, the latter with the argument 200000, and `checks/verify_5_roberts_example.py` |
+| `08_python_checks.txt` | `checks/verify_1_spec_copy.py`, `checks/verify_2_supplement.py`, `checks/verify_3_search_counts.py`, the latter with the argument 200000, `checks/verify_5_roberts_example.py`, and `checks/verify_6_recurrence.py` |
 
 `checks/verify_4_sources_and_logs.py` checks that `01_environment.txt` lists exactly the input
 files of the repository (all files except `logs/`, Markdown files, and hidden files and
@@ -24,3 +24,7 @@ the digest of this list, and that it was the same at the end of the run, so that
 come from one run on exactly the present files; that every other transcript starts with the
 command that `tools/replay.sh` runs for it and records success; and that the statements printed
 by `#check` in `03_axioms.txt` and `06_fidelity_build.txt` are the expected ones.
+
+`history/2026-12-10/` contains, unchanged, the transcripts of 10 December 2026 that belong to manuscript versions 2 and 3
+(commit `8ae8031ac35f59c8314493046861984b71d03375`). Their digests refer to the files of that commit and not to the present ones;
+no script reads them.

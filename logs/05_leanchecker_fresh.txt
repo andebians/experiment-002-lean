@@ -1,4 +1,4 @@
 $ (cd ./ && lake env leanchecker --fresh BoxFamily)
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 exit status: 0
-wall time: 91 s
+wall time: 111 s

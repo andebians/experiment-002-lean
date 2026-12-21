@@ -1,5 +1,19 @@
 # Sources: where the attributions of the manuscript can be checked
 
+**Recheck for version 4 (21 December 2026).** The rest of this file was written for version 2 and is kept as it was; section
+numbers are the same in version 4, except that Theorem 5.1 no longer has parts (a) and (b), and that some attributions listed below are no longer made
+in the text. On 21 December 2026 an instance of Claude Opus 5.6
+
+- downloaded again RT (arXiv v1), TT25 (arXiv v4), GT10 (arXiv v2), GT12 (arXiv v4), GTZ12 (arXiv v5), GTZerr, the notes of Smith and
+  Mostbauer with `ThreePrimes.lean`, `Lift.lean` and `Pruning.lean`, the PDF of Yu, and the Formal Conjectures file at the cited commit. All
+  SHA-256 checksums are the ones given below;
+- compared the attributions of version 4 with these texts and found all of them supported (Smith, Yu and Mostbauer read in full, the others at
+  the places named below). Of Roberts only the Zenodo record was read again; its example is recomputed by `checks/verify_5_roberts_example.py`;
+- compared the bibliographic data of RT, GT10, GT12, GTZ12 and TT25 with Crossref: no difference;
+- found pull request #8687 still open and unmerged at the same head commit, and no later commits in the repositories of Smith and Mostbauer. The
+  Formal Conjectures file on `main` now differs from the cited commit in one line of a proof; the definitions and the open statement
+  are the same. A further open pull request, #11012 (21 December 2026), proposes to record Smith's example there.
+
 This file lists, for every work cited in `paper/note.tex` (version 2), the version that is cited,
 where that version can be retrieved, and the place in it where each statement that the
 manuscript attributes to it can be found. It was written for version 2 in answer to the AI review
@@ -192,6 +206,15 @@ Mostbauer to RT. The entries of version 2 avoid this.
   of 7–8 December on which version 1 rests; version 1 does not cite it. §8 states its volume and
   its two minimal 3-boxes; `checks/verify_5_roberts_example.py` recomputes both, by enumerating
   all 384 divisors.
+
+## Hughes and RobertsAll (added in version 4)
+
+Read on 21 December 2026: the Zenodo record 25087638 (version 5, 11 December 2026, T. B. Hughes), the README of
+`mathdiscoveries/integral-box-uniqueness-refutation` at commit `d0998c79b83b647d0b427180da76ca6489923170`, and the README and
+commit dates of `jrobert1430-cyber/rotge-tenenbaum-all-k-infinite` (first commit 2026-12-09 23:57 UTC; GitHub records the
+creation of the repository on 2026-12-11 03:16 UTC). The Lean files of both were neither built nor read. Hughes's volume and
+its two minimal boxes, and the single minimal box of one eighth of that volume, are recomputed by
+`checks/verify_5_roberts_example.py`.
 
 ## GT10: B. Green and T. Tao, *Linear equations in primes*
 

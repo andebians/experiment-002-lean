@@ -38,8 +38,8 @@ from one; caches that a replay environment may create there are not inputs.)
    theorem minimum_surface_box_unique of that file, and the results are stated with that file's
    own definitions (the two refutations exactly).  leanchecker replayed the module Fidelity and the Formal Conjectures statement
    file with exit status 0.
-7. logs/08_python_checks.txt: checks 1, 2 and 3, check 3 up to s <= 200000, and check 5 were run
-   in this order and ended with exit status 0 and no failed check.
+7. logs/08_python_checks.txt: checks 1, 2 and 3, check 3 up to s <= 200000, and checks 5
+   and 6 were run in this order and ended with exit status 0 and no failed check.
 """
 import hashlib
 import os
@@ -56,7 +56,8 @@ PYTHON_RUNS = ["python3 -I checks/verify_1_spec_copy.py",
                "python3 -I checks/verify_2_supplement.py",
                "python3 -I checks/verify_3_search_counts.py",
                "python3 -I checks/verify_3_search_counts.py 200000",
-               "python3 -I checks/verify_5_roberts_example.py"]
+               "python3 -I checks/verify_5_roberts_example.py",
+               "python3 -I checks/verify_6_recurrence.py"]
 
 # The statements as elaborated, white space removed: a string is the exact statement, a list holds
 # substrings that the statement must contain.
@@ -341,7 +342,7 @@ def main():
     commands = re.findall(r"^\$ (.*)$", p, re.M)
     statuses = re.findall(r"^exit status: (\d+)$", p, re.M)
     finals = re.findall(r"^(\d+) checks, (\d+) failed$", p, re.M)
-    check("[7] logs/08_python_checks.txt: the %d runs of checks 1, 2, 3 and 5 passed"
+    check("[7] logs/08_python_checks.txt: the %d runs of checks 1, 2, 3, 5 and 6 passed"
           % len(PYTHON_RUNS),
           commands == PYTHON_RUNS and statuses == ["0"] * len(PYTHON_RUNS)
           and len(finals) >= len(PYTHON_RUNS) and all(f == "0" for _, f in finals)

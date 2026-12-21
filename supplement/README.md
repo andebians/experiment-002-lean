@@ -1,5 +1,10 @@
 # Computational supplement
 
+**Two remarks in the archived files are wrong; see [CORRECTIONS.md](CORRECTIONS.md):** at u/s = 53/55 there is no
+"third box" (`code/recheck/RESULTS.md`, lines 33-34 and 231), and the stated range of a Miller-Rabin test is too large
+(`code/recheck/claim6_member.py`, `code/recheck/claim8_lifting.py`). No result depends on them. The archived files are
+not altered.
+
 The files in `code/`, `certificates/`, `data/` and `logs/` are unchanged copies of the
 directories of the same names in `experiments/002` of
 [andebians/math-experiments](https://github.com/andebians/math-experiments) at commit
@@ -42,3 +47,7 @@ In its check [11], `code/verify.py` skips here, in one INFO line, the comparison
 statement and the checksums printed in the note with the Lean files, because it looks for the note
 and the Lean package in the layout of the archive; `../checks/verify_2_supplement.py` makes the
 same comparison for this repository.
+
+`logs/verify_output.txt` is the output of the archive's run with version 1. The checksum prefixes of Lean files in its
+last lines (`ee9394d3ccaf`, `c2cf47b135f8`) are those of the earlier layout of the Lean package, not of the files in this
+repository; the table "Versions" in `../README.md` relates manuscripts, commits and replays.

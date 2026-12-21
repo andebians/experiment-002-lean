@@ -1,10 +1,10 @@
 $ (cd ./ && lake build)
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
-✔ [1177/1182] Built BoxFamily.Spec (1.2s)
-✔ [1178/1182] Built BoxFamily.Core (16s)
-✔ [1179/1182] Built BoxFamily.Main (12s)
-✔ [1180/1182] Built BoxFamily (1.1s)
-ℹ [1181/1182] Built BoxFamily.Audit (978ms)
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
+✔ [1177/1182] Built BoxFamily.Spec (8.9s)
+✔ [1178/1182] Built BoxFamily.Core (35s)
+✔ [1179/1182] Built BoxFamily.Main (48s)
+✔ [1180/1182] Built BoxFamily (18s)
+ℹ [1181/1182] Built BoxFamily.Audit (2.3s)
 info: BoxFamily/Audit.lean:14:0: 'BoxFamily.Paper.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BoxFamily/Audit.lean:15:0: 'BoxFamily.Paper.exactly_two_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: BoxFamily/Audit.lean:16:0: 'BoxFamily.Paper.example_282_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,4 +64,4 @@ info: BoxFamily/Audit.lean:36:0: BoxFamily.Paper.minimum_surface_box_unique_fals
 info: BoxFamily/Audit.lean:37:0: BoxFamily.Spec.MinimumSurfaceBoxUnique : Prop
 Build completed successfully (1182 jobs).
 exit status: 0
-wall time: 32 s
+wall time: 107 s

@@ -1,5 +1,5 @@
 $ python3 -I checks/verify_1_spec_copy.py
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 PASS  [1] upstream copy: git blob id of FormalConjectures/Arxiv/2602.02349/IntegralBoxUniqueness.lean at commit 599cfdfc8758   [366f0f33f3971cdbb24b1b813683383cbdb4eb57]
 PASS  [1] upstream copy: SHA-256   [2f328778d00b9df5...]
 PASS  [2] Spec.lean contains one marked excerpt
@@ -14,7 +14,7 @@ exit status: 0
 wall time: 0 s
 
 $ python3 -I checks/verify_2_supplement.py
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 ---- output of supplement/code/verify.py --members supplement/data/family_members_s_le_40000.txt
 PASS  [1] Lemma 3.1: e_i - d_i = zeta_i x_ii^2 and d_i e_i c_i = x_ii^2 Omega as identities in the nine entries (together they give (3.2))
 PASS  [1] Lemma 3.1: identity (3.2) for 200 random positive rational matrices
@@ -80,12 +80,12 @@ PASS  [4] supplement/SHA256SUMS.archive: the 41 files copied from the experiment
 
 5 checks, 0 failed
 exit status: 0
-wall time: 1 s
+wall time: 2 s
 
 $ python3 -I checks/verify_3_search_counts.py
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 PASS  [1] the integer points of the cone with s <= 40000 at which all nine forms are prime are exactly the points listed in supplement/data/family_members_s_le_40000.txt   [found 206, listed 206]
-PASS  [1] number of such points with s <= 40000: 206   [found 206 in 3.6 s]
+PASS  [1] number of such points with s <= 40000: 206   [found 206 in 3.9 s]
 PASS  [2] the first four members are (282,-275), (408,-1913), (1896,-8345), (2364,-2959), and (282,-275) is the only one with s <= 320
 PASS  [3] heuristic of Section 5: beta_2 = 128 and the product of beta_p over p <= 20000 is 2727 (rounded)   [S = 2727.17]
 PASS  [3] heuristic of Section 5: predicted number of members with s <= 40000 is 221 (rounded); observed 206   [prediction 221.20, 0.2 s]
@@ -95,24 +95,41 @@ exit status: 0
 wall time: 4 s
 
 $ python3 -I checks/verify_3_search_counts.py 200000
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 PASS  [1] the integer points of the cone with s <= 40000 at which all nine forms are prime are exactly the points listed in supplement/data/family_members_s_le_40000.txt   [found 206, listed 206]
-PASS  [1] number of such points with s <= 200000: 2219   [found 2219 in 88.1 s]
+PASS  [1] number of such points with s <= 200000: 2219   [found 2219 in 97.4 s]
 PASS  [2] the first four members are (282,-275), (408,-1913), (1896,-8345), (2364,-2959), and (282,-275) is the only one with s <= 320
 PASS  [3] heuristic of Section 5: beta_2 = 128 and the product of beta_p over p <= 20000 is 2727 (rounded)   [S = 2727.17]
 PASS  [3] heuristic of Section 5: predicted number of members with s <= 40000 is 221 (rounded); observed 206   [prediction 221.20, 0.2 s]
 
 5 checks, 0 failed
 exit status: 0
-wall time: 89 s
+wall time: 97 s
 
 $ python3 -I checks/verify_5_roberts_example.py
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 PASS  [1] 3 * 19 * 71 * 109 * 131 * 457 * 661 * 3541^2 = 218877193308559788381, the bases are prime, and it has 384 divisors   [384 divisors]
 PASS  [2] n is not squarefree, and t^3 divides n only for t = 1 (largest exponent 2)
 PASS  [3] the least half-surface of a 3-box of volume n is attained exactly by {4776809, 6525503, 7021803} and {4854711, 6147961, 7333411}   [2188 boxes enumerated; least half-surface 110533689768463, attained by [(4776809, 6525503, 7021803), (4854711, 6147961, 7333411)]; next value 112511422714231]
+PASS  [4] the minimal 3-boxes of volume 136541609120 are exactly {3838, 5656, 6290} and {4040, 4921, 6868}   [5106 boxes enumerated; least half-surface 81424988]
+PASS  [5] t^3 divides this volume with t > 1 only for t = 2, and v/8 has one minimal 3-box   [v/8 = 17067701140, minimal box [(1919, 2828, 3145)]]
 
-3 checks, 0 failed
+5 checks, 0 failed
+exit status: 0
+wall time: 0 s
+
+$ python3 -I checks/verify_6_recurrence.py
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
+PASS  [1] Table 1: 59000 L = P A + Q B with positive integers P, Q for the nine forms
+PASS  [2] 28 * 10 = 280 partitions into three triples, all different
+PASS  [2] 278 of them are neither the rows nor the columns
+PASS  [3] the columns give the same seven numbers as the rows
+PASS  [3] 84 six-fold products; all 1946 integers c_m(pi) are positive   [smallest 5233763527076391552000, largest 1.134e+30]
+PASS  [4] prop43_coefficients.txt: one line for each of the 278 partitions, and all coefficients agree   [278 lines, 0 wrong]
+PASS  [5] worked example: the product (4.5) has the coefficients c_m(pi) of step 3   [6675748180045266352704000 36005662227146315154624000 77393908086447892402560000 82901573792797183438080000 44270850189990445954560000 9439067683442964148224000 5797246902858031104000]
+PASS  [5] worked example: the quadratic products, their difference and Table 2 are printed correctly in paper/note.tex
+
+8 checks, 0 failed
 exit status: 0
 wall time: 0 s
 

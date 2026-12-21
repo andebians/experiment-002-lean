@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the example of J. Roberts that Section 8 of the manuscript cites.
+"""Recompute the examples of J. Roberts and T. B. Hughes that Section 8 of the manuscript cites.
 
 Python standard library only; reads and writes nothing; exit status 0 if every check passes.
 
@@ -16,6 +16,16 @@ This script checks what the manuscript states about it, by its own enumeration:
 3. among all 3-boxes {a <= b <= c} of volume n (every divisor a with a^3 <= n, every divisor b
    of n/a with a <= b and b^2 <= n/a), the least half-surface ab + bc + ca is attained by exactly
    the two boxes above.
+
+Hughes (Zenodo, doi:10.5281/zenodo.25087638, 11 December 2026) gives the volume
+
+    v = 136541609120 = 2^5 * 5 * 7 * 17 * 19 * 37 * 101^2
+
+with the two minimal 3-boxes {3838, 5656, 6290} and {4040, 4921, 6868}.  Checked in the same way:
+
+4. these two are the only minimal 3-boxes of volume v;
+5. t^3 divides v with t > 1 only for t = 2, and v/8 has exactly one minimal 3-box, so v is
+   primitive in the sense of Section 1.
 """
 import sys
 
@@ -40,6 +50,44 @@ def is_prime(p):
             return False
         d += 1
     return True
+
+
+def boxes_by_surface(factors):
+    """Volume and dictionary half-surface -> list of 3-boxes a <= b <= c, by enumeration."""
+    n, divs = 1, [1]
+    for p, e in factors:
+        n *= p ** e
+        divs = [d * p ** i for d in divs for i in range(e + 1)]
+    divs.sort()
+    values = {}
+    for a in divs:
+        if a ** 3 > n:
+            break
+        m = n // a
+        for b in divs:
+            if b < a or m % b:
+                continue
+            if b * b > m:
+                break
+            c = m // b
+            values.setdefault(a * b + b * c + c * a, []).append((a, b, c))
+    return n, values
+
+
+def hughes():
+    factors = [(2, 5), (5, 1), (7, 1), (17, 1), (19, 1), (37, 1), (101, 2)]
+    v, values = boxes_by_surface(factors)
+    least = min(values)
+    check("[4] the minimal 3-boxes of volume 136541609120 are exactly {3838, 5656, 6290} and "
+          "{4040, 4921, 6868}",
+          v == 136541609120 and all(is_prime(p) for p, _ in factors)
+          and sorted(values[least]) == [(3838, 5656, 6290), (4040, 4921, 6868)],
+          "%d boxes enumerated; least half-surface %d" % (sum(map(len, values.values())), least))
+    cubes = [t for t in range(2, int(round(v ** (1 / 3))) + 2) if v % t ** 3 == 0]
+    w, smaller = boxes_by_surface([(2, 2)] + factors[1:])
+    check("[5] t^3 divides this volume with t > 1 only for t = 2, and v/8 has one minimal 3-box",
+          cubes == [2] and 8 * w == v and len(smaller[min(smaller)]) == 1,
+          "v/8 = %d, minimal box %s" % (w, smaller[min(smaller)]))
 
 
 def main():
@@ -79,6 +127,8 @@ def main():
           minimal == sorted(BOXES) and all(a * b * c == n for a, b, c in BOXES),
           "%d boxes enumerated; least half-surface %d, attained by %s; next value %d"
           % (sum(len(v) for v in values.values()), least, minimal, second))
+
+    hughes()
 
     failed = RESULTS.count(False)
     print()

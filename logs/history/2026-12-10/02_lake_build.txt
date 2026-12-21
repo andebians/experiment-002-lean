@@ -1,0 +1,67 @@
+$ (cd ./ && lake build)
+inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+✔ [1177/1182] Built BoxFamily.Spec (1.2s)
+✔ [1178/1182] Built BoxFamily.Core (16s)
+✔ [1179/1182] Built BoxFamily.Main (12s)
+✔ [1180/1182] Built BoxFamily (1.1s)
+ℹ [1181/1182] Built BoxFamily.Audit (978ms)
+info: BoxFamily/Audit.lean:14:0: 'BoxFamily.Paper.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:15:0: 'BoxFamily.Paper.exactly_two_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:16:0: 'BoxFamily.Paper.example_282_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:17:0: 'BoxFamily.Paper.example_282_exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:18:0: 'BoxFamily.Paper.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:21:0: 'BoxFamily.chk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:22:0: 'BoxFamily.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:23:0: 'BoxFamily.special_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:24:0: 'BoxFamily.exactly_two_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:25:0: 'BoxFamily.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:26:0: 'BoxFamily.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:27:0: 'BoxFamily.not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:28:0: 'BoxFamily.vol_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:29:0: 'BoxFamily.not_unique_282' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:30:0: 'BoxFamily.minimum_surface_box_unique_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:31:0: 'BoxFamily.repo_statement_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BoxFamily/Audit.lean:34:0: @BoxFamily.Paper.theorem_2_1 : ∀ {s u : ℤ},
+  1 ≤ s →
+    -494 * s ≤ 100 * u →
+      100 * u ≤ 96 * s →
+        ∀ {p11 p12 p13 p21 p22 p23 p31 p32 p33 : ℕ},
+          ↑p11 = 1367 * s + 59 * u →
+            ↑p12 = 277 * s + u →
+              ↑p13 = 87 * s - u →
+                ↑p21 = 107 * s - u →
+                  ↑p22 = 1877 * s + 65 * u →
+                    ↑p23 = 193 * s + u →
+                      ↑p31 = 238 * s + u →
+                        ↑p32 = 61 * s - u →
+                          ↑p33 = 2273 * s + 71 * u →
+                            Nat.Prime p11 →
+                              Nat.Prime p12 →
+                                Nat.Prime p13 →
+                                  Nat.Prime p21 →
+                                    Nat.Prime p22 →
+                                      Nat.Prime p23 →
+                                        Nat.Prime p31 →
+                                          Nat.Prime p32 →
+                                            Nat.Prime p33 →
+                                              Squarefree (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) ∧
+                                                ∃ dR dC,
+                                                  dR ≠ dC ∧
+                                                    BoxFamily.Perm3 (↑(dR 0)) (↑(dR 1)) (↑(dR 2)) (p11 * p12 * p13)
+                                                        (p21 * p22 * p23) (p31 * p32 * p33) ∧
+                                                      BoxFamily.Perm3 (↑(dC 0)) (↑(dC 1)) (↑(dC 2)) (p11 * p21 * p31)
+                                                          (p12 * p22 * p32) (p13 * p23 * p33) ∧
+                                                        ∀
+                                                          (d :
+                                                            BoxFamily.Spec.SideTuple
+                                                              (p11 * p12 * p13 * p21 * p22 * p23 * p31 * p32 * p33) 3),
+                                                          BoxFamily.Spec.IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:35:0: BoxFamily.Paper.example_282_exactly_two : ∃ dR dC,
+  dR ≠ dC ∧
+    ∀ (d : BoxFamily.Spec.SideTuple 436562491500608696898589560250102453026438043 3),
+      BoxFamily.Spec.IsMinimizer d ↔ d = dR ∨ d = dC
+info: BoxFamily/Audit.lean:36:0: BoxFamily.Paper.minimum_surface_box_unique_false : ¬BoxFamily.Spec.MinimumSurfaceBoxUnique
+info: BoxFamily/Audit.lean:37:0: BoxFamily.Spec.MinimumSurfaceBoxUnique : Prop
+Build completed successfully (1182 jobs).
+exit status: 0
+wall time: 32 s

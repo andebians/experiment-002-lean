@@ -1,13 +1,13 @@
-date (UTC): 2026-12-10 01:25:29
-system: Darwin 27.2.0 arm64
+date (UTC): 2026-12-21 22:43:30
+system: Darwin 27.3.0 arm64
 elan: elan 4.5.0 (36ddaff58 2026-11-30)
 lean-toolchain: leanprover/lean4:v4.33.1
 lean: Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 lake: Lake version 5.0.0-src+819816b (Lean version 4.33.1)
 python3: Python 3.15.2
-git: parent commit 645033028cc36d90c00977ebbf3cac337c9fec2c
+git: parent commit 8ae8031ac35f59c8314493046861984b71d03375
 
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d (SHA-256 of the list below)
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f (SHA-256 of the list below)
 
 SHA-256 of the input files (git ls-files --cached --others --exclude-standard,
 without logs/, *.md, and hidden files and directories other than .gitignore):
@@ -17,21 +17,22 @@ fa087e71bb9e19c0a662136f03589f3d3f7f46a8994477e73b5761aa5209de74  BoxFamily/Audi
 529ab3b3d98c06fb38a5295f4c281f37fc2fcd35f1c893ed1310d6aa73ec370b  BoxFamily/Core.lean
 e6f13a6248252d9e00bfddad053a9af5e162a085ae1a09fff3eb5bb5e3fa920e  BoxFamily/Main.lean
 abe70246b40c06e63eef38541187f87334afeefd2c8afadf163bc48d865cafe2  BoxFamily/Spec.lean
-9d293166249e2b54fac9a7ff55c4f505b3814d5f20ef4e1ffc9ba81a6b73854d  certxiv.json
+934c94d1d4ac05c8d20aa9340c068f3cda321ebf85b8ddfca237bc20f835cef8  certxiv.json
 6c9f074831102b70ddaf29e2032a232658b13e7e525cc5d698ca00820a8ddb03  checks/verify_1_spec_copy.py
 908d370a07a7bf98b0a02aee90a445bed8a685590a642cf4fa87c6acb92c616c  checks/verify_2_supplement.py
 010513623d7f2165ca0fd18cf11037efd46cecd4bce0d0a2ecb02627740fbec2  checks/verify_3_search_counts.py
-86be54581fc18598bb006adfa0c6a75768fd9e766d6d7e2b1cf90252af15e886  checks/verify_4_sources_and_logs.py
-39ba5b8bbec94bdd39f72c7f71ed1813dc3af6a762549078b765dbe34db26156  checks/verify_5_roberts_example.py
+0acd85411ed9f2a2bf68ed450aa66c6a5408444a51dc6364cfb7a0e0f2065c4d  checks/verify_4_sources_and_logs.py
+d00f5312ce2a590179b8f59e16454b07ee48d0b63888108ee626957af10ba7a6  checks/verify_5_roberts_example.py
+a8dc60b17a41a70b0af87d4fff19c1de84507f1acb437ece51842d1d01167d76  checks/verify_6_recurrence.py
 88ae97d03c26bea45c9fa9f797c9eb68c898655f51134362c62ed401539931d2  fidelity/Fidelity.lean
 601f46d12d1c5bc311a81d1651a13d17fe60e802639c561b53190239a15380c9  fidelity/lake-manifest.json
 01879d49207621eed8bb81652bd94e9ef6468079ca1cd0e5f4899e6f360e64ea  fidelity/lakefile.toml
 6cec51b9bb0eace734128a56d0ca9daf0e1fd8040c349e47b3dea3081d3e76f7  lake-manifest.json
 66d05061f5c0b42303790e6c87d39fea0234020f20c5736a736d1a991f4ffa1d  lakefile.toml
 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
-09e86136f9b8cf276155a6110718811de066fae674593dc87984f2d1367e3d7f  paper/note.pdf
-d188cf957c79b4ef314d4f2a1914e7e6daa11ef0faae404ef257c07dd76b2830  paper/note.tex
-f913ecab975b5ee63b6c3846bebbe22d97d01432e54b5bc3d255233fa84b9ad4  paper/references.bib
+aec177b7e0ea80034a5446ae38cf1f394debbc364cdac92a67b3ea221902bd9c  paper/note.pdf
+95439f207e454b86194076800ba068bda9ab4292237ec31a20a28ab8c036ec8c  paper/note.tex
+2072f55a70e245dfbfaa5afc39a61ec27c45271775acc6e968bb79cfc25e5201  paper/references.bib
 036b1e021c099391fff87f6def665f8534f7953214f5639d5f2f99654cdace32  supplement/SHA256SUMS.archive
 2448e67101510eae5656180b09d56b224f05274c6c164666957a73e50d7f624b  supplement/certificates/prop43_coefficients.txt
 92b1bf724525d496052bc4af596c595673e349a70b9b65a2394a39604fcf402e  supplement/code/prop43_certificate.py
@@ -73,7 +74,7 @@ ddce1d498c89d3a8aaaf5cbd7b3f75e8ea15c085aafc6cb157f8d337742c8204  supplement/dat
 33b37f051bb0d14b2857b69dd1515e9a6074ba9052fbc5c975bf5702a5d734e1  supplement/data/zeta_family_search_raw.txt
 0aa597303cfc1cc965240c81f08fd9eee8c56eefa4b8eaeeb95b4cbe3cac6568  supplement/logs/prop43_certificate_check.txt
 0de351bc093bfa79600e735e3560f247563a709091773fb6e4940b65db357afd  supplement/logs/verify_output.txt
-6c8a560d5a98e29bf6e6e43f967ec4f25d4d340d16a496d8d9114cbd84684f65  tools/replay.sh
+5c370d08be70b279fbeb88f3874f2205359d6cde776a91cb9496da4d74c4b16a  tools/replay.sh
 2f328778d00b9df53407d3bcd4a9143fd5b178c2799bf76f8e2195b385b40f01  upstream/IntegralBoxUniqueness.lean.txt
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  upstream/LICENSE
-inputs at the end of the run: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs at the end of the run: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f

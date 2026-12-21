@@ -1,5 +1,5 @@
 $ (cd ./ && lake env lean BoxFamily/Audit.lean)
-inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+inputs: 06941ffd595c4564d04a9494354571db6d3661f4809ac43de094590bb057191f
 'BoxFamily.Paper.theorem_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxFamily.Paper.exactly_two_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BoxFamily.Paper.example_282_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]

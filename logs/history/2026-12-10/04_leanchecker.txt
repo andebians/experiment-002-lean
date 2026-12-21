@@ -1,0 +1,4 @@
+$ (cd ./ && lake env leanchecker BoxFamily BoxFamily.Spec BoxFamily.Core BoxFamily.Main BoxFamily.Audit)
+inputs: ee392726335999528bec49a2be17ce8037e226d28b0c84ee2b7ef14de7586a6d
+exit status: 0
+wall time: 35 s
